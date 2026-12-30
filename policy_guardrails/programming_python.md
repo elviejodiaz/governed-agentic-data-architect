@@ -1,5 +1,15 @@
 # PySpark and Python Production Development Standards
 
+> **Version:** 1.1.0 · **Last updated:** 2026-12-29 · **Owner:** Elviejo Diaz
+> **Changelog:** see `CHANGELOG.md`
+
+## Purpose
+Production standards for Python/PySpark data engineering code on the target
+platform.
+
+## Scope (when to load)
+Any task writing or reviewing Python, PySpark or notebook code.
+
 ## 1. Core Framework Boundaries
 - **Native Execution Only:** Always leverage the native Spark DataFrame API or Spark SQL expressions via `pyspark.sql.functions`. 
 - **Prohibited Functions:** Never use `.collect()` or `toPandas()` on non-aggregated production datasets. Use `.take(n)` or `.limit(n)` solely for metadata sampling or logging parameters.
@@ -72,7 +82,12 @@
   ```
 
 ## 5. Performance and Storage Enforcement
-- **Delta Lake Optimization:** Every notebook writing data to a Silver or Gold Delta table must execute an explicit `OPTIMIZE` command. If partitioned, append a `ZORDER BY` statement targeting high-cardinality predicate keys (e.g., `customer_id`, `transaction_date`).
+- **Delta Lake Optimization (SHOULD):** On the target platform (serverless,
+  small demo data), per-write `OPTIMIZE` is not required. Run `OPTIMIZE` only
+  when a table's file count demonstrably degrades reads; for new tables
+  prefer liquid clustering (`CLUSTER BY`) over manual `ZORDER`. On large
+  enterprise datasets (reference architecture), per-write `OPTIMIZE` +
+  `ZORDER BY` on high-cardinality predicate keys remains the standard.
 - **Explicit Schema Enforcement:** When reading unvalidated file structures (JSON, CSV, XML), schema inference is forbidden. You must explicitly define structural boundaries using a `StructType` schema.
 
 ## 6. Robust Exception Handling Template
@@ -88,3 +103,31 @@ except Exception as e:
     # Force failure visibility in Orchestration systems
     raise RuntimeError(error_msg) from e
 ```
+
+## 7. Serverless / Spark Connect Compatibility (target platform)
+- RDD APIs, `SparkContext`, `sc`, and `spark._jvm` access are forbidden — the
+target platform runs Spark Connect (`target_edition.md` rule 2).
+- `dbutils` is limited to the supported subset (widgets, secrets);
+filesystem helpers may be unavailable — use Unity Catalog Volumes and native
+readers instead.
+- Native DataFrame API and Spark SQL expressions (rule 1) are fully supported
+over Spark Connect and are always preferred.
+
+## Examples (good and bad)
+**Good:** vectorized `withColumn` expressions; a `DeltaTable.forName(...)`
+MERGE; widgets validated at notebook entry; `broadcast()` on a <100MB
+streaming-static join.
+
+**Bad:** `df.rdd.map(...)` (rules 1, 7); `df.collect()` on a production table
+(rule 1); hardcoded paths (rule 3); `DELETE` + `INSERT` (rule 2).
+
+## Anti-patterns
+* Iterating rows with `for` loops where a column expression works.
+* Rebuilding tables to simulate upserts instead of MERGE.
+* Skipping the try/except wrapper because "it's just a demo".
+
+## Related files
+* `platform_blueprints/target_edition.md`
+* `policy_guardrails/testing_validation.md`
+* `solution_patterns/alerting_contract.md`
+* `CHANGELOG.md`

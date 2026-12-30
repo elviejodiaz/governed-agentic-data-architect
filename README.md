@@ -1,50 +1,60 @@
-# Governed Agentic Data Architect 🤖💼
+# Governed Agentic Data Architect
 
-An enterprise-grade, policy-enforced AI Agent framework designed to autonomously generate compliant data engineering assets, validate architecture logic, and manage downstream repository delivery lifecycles using the Gemini API.
+> **Version:** 1.1.0 · **Last updated:** 2026-12-29 · **Owner:** Elviejo Diaz
+> **Changelog:** see `CHANGELOG.md`
 
-## 🚀 Architectural Vision
+A policy-enforced AI context layer that generates compliant data engineering
+assets. Code targeted at the **current platform** follows the blueprint in
+`platform_blueprints/target_edition.md` (Databricks Free Edition).
+Enterprise Azure blueprints are kept under `platform_blueprints/reference_azure/`
+as **reference architecture** — they inform naming and design thinking but are
+not deployable on the target platform.
 
-Traditional GenAI code assistants function as passive completion layers, frequently introducing security holes, naming violations, and unoptimized queries. This framework introduces a decoupled **Control Plane / Data Plane Architecture** that wraps the LLM inside a deterministic constraint engine.
+## How this repository works (tiered context loading)
 
-```text
-       [USER PROMPT] (e.g., "Create Silver Customers Upsert Pipeline")
-             │
-             ▼
- ┌────────────────────────────────────────────────────────┐
- │ CONTROL PLANE (governed-agentic-data-architect)        │
- │                                                        │
- │ 📂 config_engine/         ──> Instruction Mappings     │
- │ 📂 policy_guardrails/     ──> PySpark / SQL Standards  │
- │ 📂 platform_blueprints/   ──> Catalog & ADF Layouts    │
- │ 📂 solution_patterns/     ──> Alerting JSON Contracts  │
- └───────────────────────────┬────────────────────────────┘
-                             │
-                             ▼ (Assembles Policy Payload)
-                    ┌─────────────────┐
-                    │ Gemini API Loop │ ──> Enforces low-temperature compliance
-                    └────────┬────────┘
-                             │
-                             ▼ (Extracts Clean Source Files)
- ┌────────────────────────────────────────────────────────┐
- │ DATA PLANE (data-ops-generated-artifacts)              │
- │                                                        │
- │ 📂 database_deployment/   ──> Modular Tables & Views   │
- │ 📂 Wiki/                  ──> Auto-Generated Solutions │
- └────────────────────────────────────────────────────────┘
-```
+Every task loads context in this order — never load the whole repo:
 
-## 🛠️ Core Technological Core Capabilties
+1. `config_engine/core_orchestrator.md` — routing rules (read first, always).
+2. The row for the task type in the index below — read ONLY those files.
+3. On conflict, this README index is the single source of truth; all other
+   files (and the `portfolio-architect` assistant skill) defer to it.
 
-- **Decoupled Cross-Repository Isolation:** The agent segregates control assets from production features. Core laws live in one repository, while deployable features are dropped straight into a downstream repository.
-- **Strict Idempotency Enforcement:** Blocks fragile pattern mutations (`DELETE` + `INSERT`). Automatically rewrites data loads to use native Delta Lake `Merge` operations and atomic partition overwrites (`replaceWhere`).
-- **Event-Driven Alerting Injection:** Automatically forces the AI to embed structured HTTP JSON REST callbacks directly inside execution catch blocks, keeping data loading logic separate from destination alert endpoints (Teams, SMS, Email).
-- **Automated Git Lifecycle Loops:** Programmatically orchestrates your version control. Checks out a clean feature branch, stages the generated files using relative indices, commits with tracing tags, and pushes to remote origins.
+## Task-type → files-to-load index (authoritative)
 
-## 📁 Repository Structure
+| Task type | Files to load |
+| --- | --- |
+| Any task (always) | `config_engine/core_orchestrator.md`, `platform_blueprints/target_edition.md` |
+| PySpark / Python notebook | `policy_guardrails/asset_nomenclature.md`, `policy_guardrails/programming_python.md`, `platform_blueprints/target_edition.md` |
+| SQL DDL | `policy_guardrails/asset_nomenclature.md`, `policy_guardrails/programming_sql.md`, `solution_patterns/ddl_deployment.md` |
+| Notebook + DDL (combined) | union of the two rows above |
+| DABs / deployment bundle | `policy_guardrails/dabs_conventions.md`, `policy_guardrails/asset_nomenclature.md`, `policy_guardrails/git_workflow.md` |
+| Databricks App (Streamlit) | `solution_patterns/app_lineage_streamlit.md`, `policy_guardrails/programming_python.md`, `policy_guardrails/privacy_cleanroom.md` |
+| Dashboard / visualization | `policy_guardrails/asset_nomenclature.md`, `prompt_templates/template_dashboard.md` |
+| Any task writing to a table | add `solution_patterns/alerting_contract.md` |
+| Documentation task | `solution_patterns/asset_documentation.md` |
+| Any task before publishing | `policy_guardrails/privacy_cleanroom.md`, `policy_guardrails/testing_validation.md` |
 
-- `config_engine/`: Central hub mapping matrix files.
-- `policy_guardrails/`: Strict naming conventions and language boundaries (Python, PySpark, SQL).
-- `platform_blueprints/`: Platform environment definitions for Lakehouse catalogs and ADF layouts.
-- `solution_patterns/`: Reusable alerting, database tree, and wiki documentation layout templates.
-- `orchestrator_templates/`: System prompts used to structure inquiries to Gemini models.
-- `run_agent.py`: The main controller engine managing text ingest, API bindings, and Git tasks.
+## Repository structure
+
+* `config_engine/` — master context and routing rules (entry point).
+* `policy_guardrails/` — coding conventions, naming rules, testing, Git,
+  privacy, DABs standards.
+* `platform_blueprints/` — `target_edition.md` (active platform) and
+  `reference_azure/` (enterprise Azure stack, reference only).
+* `solution_patterns/` — reusable architectural patterns (DDL deployment,
+  alerting contract, app lineage, documentation layouts).
+* `prompt_templates/` — tiered task prompt templates (one per task type).
+* `run_agent.py` — reference implementation of the generation loop
+  (external LLM API + second repository; not run on the target platform).
+* `CHANGELOG.md` — versioned history of every guideline file.
+* `.github/workflows/` — CI lint (internal links, required sections,
+  forbidden terms).
+* `ci/` — `forbidden_terms.txt` used by the lint workflow.
+
+## Notes
+
+* Files listed in the index but not yet present are being added in the current
+  hardening pass (`CHANGELOG.md` records progress).
+* Repository naming: local folder, Git remote and GitHub repo all use
+  `governed-agentic-data-architect` — keep this exact spelling for any new
+  assets or references.

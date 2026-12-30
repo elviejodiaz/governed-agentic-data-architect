@@ -1,5 +1,9 @@
 """
-Core orchestrator for the policy-enforced AI agent framework.
+[REFERENCE ARCHITECTURE] Core orchestrator for the policy-enforced AI agent
+framework. Calls an external LLM API and writes to a second downstream
+repository — neither runs on the target platform (Databricks Free Edition;
+see platform_blueprints/target_edition.md rule 12). Kept for design
+documentation only.
 
 This script serves as the primary controller for a custom, policy-governed
 agentic system. It:
@@ -23,7 +27,8 @@ from git import Repo  # FIX 1: Required for Git automation loop
 # Multi-Repository Configuration Constants
 # ============================================================================
 
-# Target this to the absolute local folder path of your SECOND repository
+# REFERENCE-ONLY: second downstream repository (data plane). Does not exist
+# in this workspace; configure before running outside the target platform.
 # Example: Path("/Users/yourname/projects/data-ops-generated-artifacts")
 TARGET_REPO_PATH = Path("../data-ops-generated-artifacts")
 
@@ -42,12 +47,13 @@ ASSET_NOMENCLATURE = POLICY_DIR / "asset_nomenclature.md"
 # ============================================================================
 TEMPLATE_DIR = Path("prompt_templates")
 
-# New Map linking your target code language to its custom .txt template file
+# Map linking each task type to its prompt template.
+# This mirrors the README "Task-type -> files-to-load" index (single source
+# of truth); do not maintain a second routing matrix here.
 PROMPT_TEMPLATE_MAP = {
-    "python": TEMPLATE_DIR / "template_pyspark_notebook.txt",
-    "pyspark": TEMPLATE_DIR / "template_pyspark_notebook.txt",
-    "sql": TEMPLATE_DIR / "template_sql_ddl.txt",
-    "adf": TEMPLATE_DIR / "template_data_factory.txt"
+    "python": TEMPLATE_DIR / "template_notebook.md",
+    "pyspark": TEMPLATE_DIR / "template_notebook.md",
+    "sql": TEMPLATE_DIR / "template_sql_ddl.md"
 }
 
 # Language-specific guidelines
@@ -57,12 +63,11 @@ GUIDELINES_MAP = {
     "sql": POLICY_DIR / "programming_sql.md",
 }
 
-# Platform blueprint maps
+# Platform blueprint maps (mirrors the README index; adf is reference only)
 PLATFORM_MAP = {
-    "python": BLUEPRINTS_DIR / "catalog_topology.md",
-    "pyspark": BLUEPRINTS_DIR / "catalog_topology.md",
-    "sql": PATTERNS_DIR / "schema_ddl.md",
-    "adf": BLUEPRINTS_DIR / "data_factory.md"
+    "python": BLUEPRINTS_DIR / "target_edition.md",
+    "pyspark": BLUEPRINTS_DIR / "target_edition.md",
+    "sql": PATTERNS_DIR / "ddl_deployment.md"
 }
 
 # Gemini model configuration
@@ -134,15 +139,13 @@ def write_output_artifact(code_content: str, target_type: str, artifact_name: st
     """Write generated code into the target_repo subdirectories based on asset logic."""
     target_key = target_type.lower()
     
-    # Map code type to its correct Database-As-Code folder inside TARGET_REPO_PATH
+    # Map code type to its output folder inside TARGET_REPO_PATH,
+    # following solution_patterns/ddl_deployment.md (ddl/<solution>/ layout)
     if target_key == "sql":
-        sub_folder = TARGET_REPO_PATH / "database_deployment" / "tables"
+        sub_folder = TARGET_REPO_PATH / "ddl" / "generated" / "tables"
         extension = ".sql"
-    elif target_key == "adf":
-        sub_folder = TARGET_REPO_PATH / "database_deployment" / "pipelines"
-        extension = ".json"
     else:
-        sub_folder = TARGET_REPO_PATH / "database_deployment" / "notebooks"
+        sub_folder = TARGET_REPO_PATH / "notebooks"
         extension = ".py"
         
     sub_folder.mkdir(parents=True, exist_ok=True)
@@ -165,7 +168,7 @@ def automate_git_push(file_path: Path, artifact_name: str):
         repo = Repo(TARGET_REPO_PATH)
         assert not repo.bare, "Target repository could not be initialized."
         
-        # Pull latest master tracking to avoid alignment drift
+        # Pull latest main tracking to avoid alignment drift
         print("[GIT] Fetching and aligning remote state...")
         repo.remotes.origin.fetch()
         
@@ -193,7 +196,7 @@ def automate_git_push(file_path: Path, artifact_name: str):
         origin.push(branch_name)
         print(f"[GIT SUCCESS] Feature branch successfully pushed to downstream origin: {branch_name}")
         
-        # Switch back to master safely to leave repo clean
+        # Switch back to main safely to leave repo clean
         repo.heads["main"].checkout()
         
     except Exception as git_err:
@@ -213,9 +216,9 @@ def execute_agent_run(
         client = genai.Client()
                 # Determine specific prompt template and governance paths
         target_key = target_type.lower()
-        template_path = PROMPT_TEMPLATE_MAP.get(target_key, TEMPLATE_DIR / "template_pyspark_notebook.txt")
+        template_path = PROMPT_TEMPLATE_MAP.get(target_key, TEMPLATE_DIR / "template_notebook.md")
         guideline_path = GUIDELINES_MAP.get(target_key, POLICY_DIR / "programming_python.md")
-        blueprint_path = PLATFORM_MAP.get(target_key, BLUEPRINTS_DIR / "catalog_topology.md")
+        blueprint_path = PLATFORM_MAP.get(target_key, BLUEPRINTS_DIR / "target_edition.md")
         
         # Ingest the clean contexts
         orchestrator_ctx = load_context(CORE_ORCHESTRATOR)
@@ -272,4 +275,4 @@ def execute_agent_run(
 if __name__ == "__main__":
     # Test Run Configuration
     prompt = "Create a PySpark script to update the silver customer table using a merge operation on customer_id."
-    execute_agent_run(user_query=prompt, target_type="pyspark", artifact_name="nb_upsert_slv_customers")
+    execute_agent_run(user_query=prompt, target_type="pyspark", artifact_name="UpsertCustomersSilver")

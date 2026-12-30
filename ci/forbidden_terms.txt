@@ -1,0 +1,19 @@
+# Forbidden terms — one term per line. CI (.github/workflows/repo_lint.yml)
+# fails when any term matches repo content. Lines starting with # are comments.
+#
+# PLACEHOLDER LIST: replace the entries below with the real forbidden terms
+# (company names, client names, real hostnames, real IDs) per
+# policy_guardrails/privacy_cleanroom.md rule 2. Generic secret-shape
+# patterns are safe to keep.
+password=
+secret_key
+api_key=
+Bearer 
+dapi
+AKIA
+xoxb-
+
+# Example placeholder entries (rename to real terms):
+# <your-company-name>
+# <your-client-name>
+# <real-hostname.example.com>
