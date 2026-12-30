@@ -11,17 +11,19 @@ artifact the context layer produces.
 Load for any task that creates, names, renames or documents an asset:
 notebooks, DDL, DABs, dashboards, apps, jobs, docs.
 
-## 1. Medallion Storage Layer Namespaces
+## Rules
+
+### 1. Medallion Storage Layer Namespaces
 All relational tables must follow the lower_snake_case pattern utilizing specific layer prefixes. Schemas are NOT layer-prefixed: one schema per solution, named in snake_case (see `platform_blueprints/target_edition.md` rule 5):
 - **Bronze (Ingestion):** `brz_[source_system]_[entity_name]` (e.g., `brz_sap_billing_items`)
 - **Silver (Conformed):** `slv_[business_domain]_[entity_name]` (e.g., `slv_customers_master`)
 - **Gold (Reporting):** `gld_[mart_name]_[fact_or_dim]_[entity]` (e.g., `gld_finance_fct_monthly_pnl`, `gld_sales_dim_stores`)
 
-## 2. Microsoft Fabric & Azure Data Factory Components
+### 2. Microsoft Fabric & Azure Data Factory Components
 - **Data Pipelines:** `pl_[source]_to_[sink]_[domain]` using snake_case (e.g., `pl_blob_to_lakehouse_inventory`).
 - **Trigger Mechanisms:** `trig_[pipeline_name]_[schedule_type]` (e.g., `trig_pl_blob_to_lakehouse_inventory_daily`).
 
-## 3. Databricks Asset Paradigms
+### 3. Databricks Asset Paradigms
 - **Notebooks:** PascalCase indicating action and layer (e.g., `IngestBillingToBronze`, `TransformCustomersSilver`). This is the canonical rule — the historical `nb_` prefix is dropped (wiki docs keep `doc_nb_`).
 - **Workflows / Jobs:** UPPERCASE-KEBAB-CASE containing the run frequency, without an environment prefix (e.g., `DAILY-FINANCIAL-INGESTION`).
 - **Queries:** `qry_[description]` in snake_case (e.g., `qry_monthly_revenue_by_region`).
@@ -31,7 +33,7 @@ All relational tables must follow the lower_snake_case pattern utilizing specifi
 - **DAB bundles:** project and folder names in kebab-case (e.g., `portfolio-deployment`); resources inside follow their own paradigms above.
 - **Python files:** lowercase snake_case (e.g., `run_agent.py`).
 
-## 4. Technical Wiki Directory Architecture
+### 4. Technical Wiki Directory Architecture
 When documenting components, the agent must output files into a strictly segregated, hierarchical directory tree rather than a flat layout. The base structure of the documentation directory is defined below:
 
 ```text
@@ -43,7 +45,7 @@ Wiki/
  ┗ 📁 databases/           # Catalog schemas, data dictionaries, and table layouts
 ```
 
-## 5. File Nomenclature Within the Wiki Tree
+### 5. File Nomenclature Within the Wiki Tree
 - **Within `Wiki/solutions/[solution_name]/`:**
   * **Main Entrypoint Document:** Must use the prefix `doc_` followed by the exact solution directory name. Pattern: `doc_[solution_name].md` (e.g., `doc_financial_settlement_e2e.md`).
   * **Associated Notebooks Docs:** Pattern: `doc_nb_[notebook_name].md`.

@@ -10,12 +10,14 @@ platform.
 ## Scope (when to load)
 Any task writing or reviewing Python, PySpark or notebook code.
 
-## 1. Core Framework Boundaries
+## Rules
+
+### 1. Core Framework Boundaries
 - **Native Execution Only:** Always leverage the native Spark DataFrame API or Spark SQL expressions via `pyspark.sql.functions`. 
 - **Prohibited Functions:** Never use `.collect()` or `toPandas()` on non-aggregated production datasets. Use `.take(n)` or `.limit(n)` solely for metadata sampling or logging parameters.
 - **Iteration Avoidance:** RDD processing and explicit `for` loops that iterate through DataFrame rows are strictly forbidden. Use vectorized column expressions via `.withColumn()`.
 
-## 2. Idempotency and Atomic Write Operations
+### 2. Idempotency and Atomic Write Operations
 - **Anti-Pattern Ban:** Explicit SQL `DELETE FROM table WHERE...` followed by blind `INSERT INTO` batches within notebook cells is strictly forbidden due to risk of partial failures and log fragmentation.
 - **Full Table Overwrites:** For complete snapshot tables, you must utilize atomic overwrites that clear the target directory within a single transaction:
   ```python
@@ -61,7 +63,7 @@ Any task writing or reviewing Python, PySpark or notebook code.
   ```
 
 
-## 3. Parametrization & Configuration Ingestion
+### 3. Parametrization & Configuration Ingestion
 - **Hardcoding Zero-Tolerance Policy:** Variables such as environmental paths, processing dates, target layers, or business unit parameters must never be hardcoded.
 - **Orchestration Bindings:** All input parameters must be accepted at runtime using Databricks/Fabric widgets linked to parent orchestrator execution layers (ADF or Data Factory):
   ```python
@@ -73,7 +75,7 @@ Any task writing or reviewing Python, PySpark or notebook code.
       raise ValueError("Critical Initialization Failure: 'processing_date' parameter is missing.")
   ```
 
-## 4. Execution Plan Optimization
+### 4. Execution Plan Optimization
 - **Explicit Broadcast Joins:** When joining a large operational dataset (e.g., transactional log) with a static dimension table under 100MB, you must wrap the smaller dataset in a `broadcast()` hint to eliminate expensive cluster shuffles:
   ```python
   from pyspark.sql.functions import broadcast
@@ -81,7 +83,7 @@ Any task writing or reviewing Python, PySpark or notebook code.
   df_enriched = df_large_fact.join(broadcast(df_small_dim), "customer_key", "left")
   ```
 
-## 5. Performance and Storage Enforcement
+### 5. Performance and Storage Enforcement
 - **Delta Lake Optimization (SHOULD):** On the target platform (serverless,
   small demo data), per-write `OPTIMIZE` is not required. Run `OPTIMIZE` only
   when a table's file count demonstrably degrades reads; for new tables
@@ -90,7 +92,7 @@ Any task writing or reviewing Python, PySpark or notebook code.
   `ZORDER BY` on high-cardinality predicate keys remains the standard.
 - **Explicit Schema Enforcement:** When reading unvalidated file structures (JSON, CSV, XML), schema inference is forbidden. You must explicitly define structural boundaries using a `StructType` schema.
 
-## 6. Robust Exception Handling Template
+### 6. Robust Exception Handling Template
 All major execution blocks within notebooks must be safely wrapped inside structured python try-except blocks:
 ```python
 import sys
@@ -104,7 +106,7 @@ except Exception as e:
     raise RuntimeError(error_msg) from e
 ```
 
-## 7. Serverless / Spark Connect Compatibility (target platform)
+### 7. Serverless / Spark Connect Compatibility (target platform)
 - RDD APIs, `SparkContext`, `sc`, and `spark._jvm` access are forbidden — the
 target platform runs Spark Connect (`target_edition.md` rule 2).
 - `dbutils` is limited to the supported subset (widgets, secrets);
