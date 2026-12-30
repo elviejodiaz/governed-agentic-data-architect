@@ -1,0 +1,66 @@
+name: Repo lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Required sections in guideline files
+        run: |
+          python3 - <<'PY'
+          import pathlib, sys
+          required = ["Purpose", "Scope (when to load)", "Rules",
+                      "Examples (good and bad)", "Anti-patterns", "Related files"]
+          targets = list(pathlib.Path("config_engine").glob("*.md")) \
+                  + list(pathlib.Path("policy_guardrails").glob("*.md")) \
+                  + list(pathlib.Path("solution_patterns").glob("*.md")) \
+                  + [pathlib.Path("platform_blueprints/target_edition.md")]
+          failed = False
+          for f in targets:
+              if not f.exists():
+                  continue
+              text = f.read_text(encoding="utf-8")
+              if "[DEPRECATED]" in text or "[REFERENCE]" in text:
+                  continue  # stubs and preserved reference docs
+              missing = [s for s in required if s not in text]
+              if missing:
+                  print(f"[FAIL] {f}: missing sections {missing}")
+                  failed = True
+          sys.exit(1 if failed else 0)
+          PY
+
+      - name: Internal references resolve
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+          failed = False
+          for f in pathlib.Path(".").rglob("*.md"):
+              if f.name == "CHANGELOG.md":
+                  continue  # changelogs legitimately reference historical files
+              text = f.read_text(encoding="utf-8")
+              for ref in re.findall(r"`([A-Za-z0-9_./-]+\.(?:md|txt|py|sql))`", text):
+                  if ref.startswith("<"):
+                      continue
+                  if not (pathlib.Path(ref).exists() or (f.parent / ref).exists()):
+                      print(f"[FAIL] {f}: broken internal reference `{ref}`")
+                      failed = True
+          sys.exit(1 if failed else 0)
+          PY
+
+      - name: Forbidden terms scan
+        run: |
+          found=0
+          while IFS= read -r term; do
+            [ -z "$term" ] && continue
+            if grep -rniI --exclude-dir=.git --exclude=forbidden_terms.txt -F "$term" .; then
+              echo "[FAIL] Forbidden term found: $term"
+              found=1
+            fi
+          done < <(grep -v '^#' ci/forbidden_terms.txt | grep -v '^$' || true)
+          exit $found

@@ -1,4 +1,8 @@
-# Azure Data Factory & Microsoft Fabric Pipeline Architecture
+# [REFERENCE] Azure Data Factory & Microsoft Fabric Pipeline Architecture
+
+> **Version:** 0.9.0 · **Last updated:** 2026-12-29 · **Owner:** Elviejo Diaz
+> **Status:** REFERENCE ARCHITECTURE — Azure/Fabric orchestration design, NOT
+> deployable on the target platform (`platform_blueprints/target_edition.md` rule 12).
 
 ## 1. Unified Control Flow Blueprint
 Every orchestration pipeline blueprint (`pl_`) must follow a strict linear design pattern split into three clear execution zones:

@@ -1,7 +1,12 @@
-# Inbound Pipeline-to-Event-Router Rest API Integration
+# [REFERENCE] Inbound Pipeline-to-Event-Router Rest API Integration
+
+> **Version:** 0.9.0 · **Last updated:** 2026-12-29 · **Owner:** Elviejo Diaz
+> **Status:** REFERENCE ARCHITECTURE — ADF/Fabric webhook pattern, NOT
+> deployable on the target platform (`platform_blueprints/target_edition.md` rule 12). The
+> canonical target-platform contract is `solution_patterns/alerting_contract.md`.
 
 ## 1. Orchestration Webhook Protocol
-In alignment with `solution_patterns/alerting_system.md`, data pipelines must actively report operational states (successes, warnings, and faults) by triggering an asynchronous HTTPS POST REST call to the decoupled central Event Router endpoint (Azure Logic App).
+In alignment with `solution_patterns/alerting_contract.md`, data pipelines must actively report operational states (successes, warnings, and faults) by triggering an asynchronous HTTPS POST REST call to the decoupled central Event Router endpoint (Azure Logic App).
 
 ## 2. Data Factory Web Activity Implementation Blueprint
 When the agent generates or modifies an Azure Data Factory or Microsoft Fabric pipeline JSON schema, it must append a final **Web Activity** configured with these explicit technical boundaries:
