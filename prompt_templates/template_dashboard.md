@@ -31,12 +31,12 @@ Requirements: {{user_query}}
 
 [CRITICAL COMPLIANCE OUTPUT RULES]
 1. Dashboard name `dash_` prefix, lowercase `snake_case`.
-2. Dataset SQL follows `programming_sql.md`: UPPERCASE keywords,
+2. Dataset SQL follows `policy_guardrails/programming_sql.md`: UPPERCASE keywords,
    `snake_case` identifiers, explicit aliases, CTEs — and scoped filters
    (date/partition bounds; `LIMIT` on exploration) for the single 2X-Small
    warehouse.
 3. Data from `samples` or the solution schema only — synthetic/derived,
-   never real sources (`privacy_cleanroom.md` rule 4).
+   never real sources (`policy_guardrails/privacy_cleanroom.md` rule 4).
 4. Every dataset query is bounded; no unbounded `SELECT *`.
 5. State which context files were used; flag any rule the design must
    deviate from.

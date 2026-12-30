@@ -36,7 +36,7 @@ ALERTING CONTRACT:
 Produce TWO deliverables for solution asset: {{artifact_name}}.
 Requirements: {{user_query}}
 (a) Ordered DDL plan and artifacts under `ddl/<solution>/` per
-`solution_patterns/ddl_deployment.md` (including `tbl_execution_log.sql`);
+`solution_patterns/ddl_deployment.md` (including `<tbl_execution_log.sql>`);
 (b) ONE PascalCase PySpark notebook that consumes those objects.
 
 [CRITICAL COMPLIANCE OUTPUT RULES]
@@ -44,15 +44,15 @@ Requirements: {{user_query}}
    every rule of `template_notebook.md`.
 2. Deliver as two clearly separated blocks: DDL (plan first, then files),
    then notebook.
-3. One solution schema (snake_case, `target_edition.md` rule 5); medallion
+3. One solution schema (snake_case, `platform_blueprints/target_edition.md` rule 5); medallion
    layers via `brz_` / `slv_` / `gld_` table prefixes — never layer schemas.
 4. Notebook reads/writes only objects created by the DDL; names align across
    both deliverables.
 5. PLAN phase first for DDL: present the ordered object list and wait for
-   approval before any apply (`ddl_deployment.md` rules 3–4).
+   approval before any apply (`solution_patterns/ddl_deployment.md` rules 3–4).
 
 ## Examples (good and bad)
-**Good:** `ddl/customer_360/tables/tbl_slv_customers_master.sql` + notebook
+**Good:** `<ddl/customer_360/tables/tbl_slv_customers_master.sql>` + notebook
 `TransformCustomersSilver` merging into `customer_360.slv_customers_master`
 with assertions and `execution_log` events.
 

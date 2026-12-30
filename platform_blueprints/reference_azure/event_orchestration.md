@@ -2,7 +2,7 @@
 
 > **Version:** 0.9.0 · **Last updated:** 2026-12-29 · **Owner:** Elviejo Diaz
 > **Status:** REFERENCE ARCHITECTURE — ADF/Fabric webhook pattern, NOT
-> deployable on the target platform (`target_edition.md` rule 12). The
+> deployable on the target platform (`platform_blueprints/target_edition.md` rule 12). The
 > canonical target-platform contract is `solution_patterns/alerting_contract.md`.
 
 ## 1. Orchestration Webhook Protocol

@@ -38,8 +38,8 @@ MUST follow `platform_blueprints/target_edition.md`.
 
 ## Examples (good and bad)
 **Good:** "Create a Silver customers upsert notebook" → README index row →
-load `asset_nomenclature.md`, `programming_python.md`, `target_edition.md`,
-plus `alerting_contract.md` (rule 5).
+load `policy_guardrails/asset_nomenclature.md`, `policy_guardrails/programming_python.md`, `platform_blueprints/target_edition.md`,
+plus `solution_patterns/alerting_contract.md` (rule 5).
 
 **Bad:** Reading every folder "to be safe" (rule 2); guessing Bronze
 (rule 4); keeping a private copy of the routing matrix in code (rule 2).

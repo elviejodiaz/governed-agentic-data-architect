@@ -23,16 +23,16 @@ only.
 `CRITICAL_FAULT` — no other values.
 4. **Target-platform destination.** Events are appended to
 `<solution_schema>.execution_log` (a Delta table deployed as its own DDL
-object, `tbl_execution_log.sql`, per `ddl_deployment.md`); stdout printing is
+object, `<tbl_execution_log.sql>`, per `solution_patterns/ddl_deployment.md`); stdout printing is
 acceptable in demos. Remote webhook delivery is reference architecture
 (`platform_blueprints/reference_azure/alerting_router_azure.md`).
 5. **Parameterization.** The dispatch helper receives schema/table/engine as
 parameters. Hardcoded URLs, environment labels or durations are forbidden.
 6. **Wrapping.** Every table-modifying asset wraps its main block in
 try/except and dispatches `PIPELINE_SUCCESS` or `CRITICAL_FAULT`
-(`programming_python.md` §6).
+(`policy_guardrails/programming_python.md` §6).
 7. **Verification.** `execution_log` rows are part of the definition of done
-(`testing_validation.md` rule 7).
+(`policy_guardrails/testing_validation.md` rule 7).
 
 ## Reference implementation (target platform)
 ```python

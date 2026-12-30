@@ -39,8 +39,8 @@ for scope: {{artifact_name}}. Requirements: {{user_query}}
    loops or schedulers (24h auto-stop, cold-start tolerance).
 4. Scoped, bounded queries — filter by solution/schema, no unbounded reads.
 5. Configuration via environment variables; no secrets, no real hostnames
-   (`privacy_cleanroom.md`).
-6. `app.py` entrypoint (+ optional `pages/`), pinned dependencies.
+   (`policy_guardrails/privacy_cleanroom.md`).
+6. `<app.py>` entrypoint (+ optional `pages/`), pinned dependencies.
 
 ## Examples (good and bad)
 **Good:** `app-lineage-viz` rendering cached `lineage_viz.lineage_edges`

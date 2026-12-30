@@ -13,24 +13,24 @@ lineage-visualization design work.
 
 ## Rules
 1. **Naming.** App name `app-lineage-viz` (kebab-case, `app-` prefix —
-`asset_nomenclature.md` §3); the app's solution schema is `lineage_viz`.
+`policy_guardrails/asset_nomenclature.md` §3); the app's solution schema is `lineage_viz`.
 2. **Data source.** The app reads a curated lineage table in its solution
 schema (e.g. `lineage_viz.lineage_edges`), built by the DDL engine from its
 `deployment_log` audit trail and table metadata. Never render by scanning
 system lineage tables live at request time.
-3. **Cold-start tolerance.** Apps auto-stop after 24h (`target_edition.md`
+3. **Cold-start tolerance.** Apps auto-stop after 24h (`platform_blueprints/target_edition.md`
 rule 10): initialize lazily, cache reads (`@st.cache_data`), and never rely
 on background threads, polling loops or schedulers.
 4. **Scoped queries.** Every data access filters by solution/schema and uses
-bounded result sets (`target_edition.md` rules 3, 5).
+bounded result sets (`platform_blueprints/target_edition.md` rules 3, 5).
 5. **Synthetic data only.** Lineage data is generated from portfolio
-solutions on `samples`-derived data — no real sources (`privacy_cleanroom.md`
+solutions on `samples`-derived data — no real sources (`policy_guardrails/privacy_cleanroom.md`
 rule 4).
-6. **App budget.** Max 3 apps per account (`target_edition.md` rule 10); one
+6. **App budget.** Max 3 apps per account (`platform_blueprints/target_edition.md` rule 10); one
 app covers one visualization scope — do not create per-view apps.
 7. **Configuration.** Schema/table names via environment variables; no
 secrets, no real hostnames in app code.
-8. **Structure.** `app.py` entrypoint, optional `pages/` for multi-page,
+8. **Structure.** `<app.py>` entrypoint, optional `pages/` for multi-page,
 pinned dependencies in the app's requirements file.
 
 ## Examples (good and bad)

@@ -40,7 +40,7 @@ Requirements: {{user_query}}
    clustering).
 5. PLAN FIRST: present the ordered execution list (security → schemas →
    tables → views → functions → stored procedures) and wait for approval
-   before apply (`ddl_deployment.md` rules 3–4).
+   before apply (`solution_patterns/ddl_deployment.md` rules 3–4).
 6. No `DROP`/`TRUNCATE` without explicit approval; type widening only
    (rules 5–6).
 7. Databricks SQL semantics only — `SIGNAL`/`DECLARE ... CONDITION`,
@@ -48,7 +48,7 @@ Requirements: {{user_query}}
 8. Every apply logs to `<solution_schema>.deployment_log` (rule 8).
 
 ## Examples (good and bad)
-**Good:** `tables/tbl_slv_customers_master.sql` with explicit lengths,
+**Good:** `<tables/tbl_slv_customers_master.sql>` with explicit lengths,
 `NOT NULL` keys, `CLUSTER BY (customer_key)`.
 
 **Bad:** a multi-object script; `DROP TABLE` slipped into a refresh; a

@@ -44,7 +44,7 @@ In alignment with `solution_patterns/ddl_deployment.md`, programmable assets mus
 - **Stored Procedures:** Must never handle raw environmental credentials. They must log operational step states and propagate errors to the orchestration layer using Databricks SQL `SIGNAL` / `DECLARE ... CONDITION` handlers — T-SQL `TRY...CATCH` is a reference-architecture pattern, not valid on the target platform.
 
 ### 4. Target Platform Query Scoping
-- Queries running on the single 2X-Small SQL warehouse MUST be scoped: partition/date filters on large sources, `LIMIT` for exploration, no unbounded `SELECT *` (`target_edition.md` rule 3).
+- Queries running on the single 2X-Small SQL warehouse MUST be scoped: partition/date filters on large sources, `LIMIT` for exploration, no unbounded `SELECT *` (`platform_blueprints/target_edition.md` rule 3).
 
 ## Examples (good and bad)
 **Good:** `MERGE INTO` with partition-pruning keys; a descriptive CTE chain; a deterministic `CREATE FUNCTION` UDF; a dataset query with a date filter.

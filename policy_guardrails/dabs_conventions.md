@@ -14,18 +14,18 @@ design work.
 ## Rules
 1. **One bundle per deployment scope.** Kebab-case name (e.g.
 `portfolio-deployment`), stored under `dabs/<name>/` in the repo.
-2. **Resource naming.** Resources follow `asset_nomenclature.md`: jobs
+2. **Resource naming.** Resources follow `policy_guardrails/asset_nomenclature.md`: jobs
 UPPERCASE-KEBAB, dashboards `dash_`, pipelines per platform naming; resource
 keys in the bundle are lowercase snake_case.
 3. **Parameterization.** Solution names, schemas and table names MUST be
 bundle variables (e.g. `var.solution_schema`) with defaults — never
 hardcoded in resource definitions.
 4. **Single target.** One `default` target; no dev/qa/prd targets
-(environment separation is out of scope — `target_edition.md` rule 5).
+(environment separation is out of scope — `platform_blueprints/target_edition.md` rule 5).
 5. **No secrets in bundles.** Placeholders and variables only
 (`privacy_cleanroom.md` rule 5).
 6. **Concurrency.** Bundled job task graphs MUST NOT require more than 5
-simultaneous tasks (`target_edition.md` rule 7).
+simultaneous tasks (`platform_blueprints/target_edition.md` rule 7).
 7. **Validate, then deploy.** `bundle validate` MUST pass before every
 `bundle deploy`; deploys run from the bundle's Git folder.
 8. **Solution isolation.** Each solution's bundle contains only its own

@@ -73,8 +73,8 @@ The parent index file for any unified data solution must contain these exact Mar
 ```
 
 ## Examples (good and bad)
-**Good:** `doc_customer_360.md` index linking `[TransformCustomersSilver].md`
-and `doc_db_customer_360.md`, with every model header present.
+**Good:** `<doc_customer_360.md>` index linking `[TransformCustomersSilver].md`
+and `<doc_db_customer_360.md>`, with every model header present.
 
 **Bad:** freeform prose with no headers; `doc_nb_`-style names; a data
 dictionary without nullability flags.

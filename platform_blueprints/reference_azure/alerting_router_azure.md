@@ -2,8 +2,8 @@
 
 > **Version:** 0.9.0 · **Last updated:** 2026-12-29 · **Owner:** Elviejo Diaz
 > **Status:** REFERENCE ARCHITECTURE — enterprise Azure design, NOT deployable
-> on the target platform (`target_edition.md` rule 12). Preserved from the
-> deprecated `alerting_system.md`.
+> on the target platform (`platform_blueprints/target_edition.md` rule 12). Preserved from the
+> deprecated `<alerting_system.md>`.
 
 ## Purpose
 Documents the enterprise pattern this portfolio's alerting contract is
@@ -24,7 +24,7 @@ central REST endpoint — an Azure Logic App, Azure Function or equivalent.
    * `PIPELINE_WARNING` → engineering channel digest (Teams/Slack), no page.
    * `PIPELINE_SUCCESS` → metadata warehouse logging (durations, row counts).
    * SLA breach (stalled pipeline) → SMS/WhatsApp via aggregator webhooks.
-3. In ADF/Fabric (see `reference_azure/event_orchestration.md`), the POST is
+3. In ADF/Fabric (see `platform_blueprints/reference_azure/event_orchestration.md`), the POST is
 a terminal Web Activity with Secure Input/Output enabled and a
 parameterized router URL.
 

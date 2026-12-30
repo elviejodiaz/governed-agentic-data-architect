@@ -108,7 +108,7 @@ except Exception as e:
 
 ### 7. Serverless / Spark Connect Compatibility (target platform)
 - RDD APIs, `SparkContext`, `sc`, and `spark._jvm` access are forbidden — the
-target platform runs Spark Connect (`target_edition.md` rule 2).
+target platform runs Spark Connect (`platform_blueprints/target_edition.md` rule 2).
 - `dbutils` is limited to the supported subset (widgets, secrets);
 filesystem helpers may be unavailable — use Unity Catalog Volumes and native
 readers instead.

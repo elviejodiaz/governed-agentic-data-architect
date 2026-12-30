@@ -47,16 +47,16 @@ Wiki/
 
 ### 5. File Nomenclature Within the Wiki Tree
 - **Within `Wiki/solutions/[solution_name]/`:**
-  * **Main Entrypoint Document:** Must use the prefix `doc_` followed by the exact solution directory name. Pattern: `doc_[solution_name].md` (e.g., `doc_financial_settlement_e2e.md`).
+  * **Main Entrypoint Document:** Must use the prefix `doc_` followed by the exact solution directory name. Pattern: `doc_[solution_name].md` (e.g., `<doc_financial_settlement_e2e.md>`).
   * **Associated Notebooks Docs:** Pattern: `doc_nb_[notebook_name].md`.
   * **Associated Database Docs:** Pattern: `doc_db_[catalog_or_database].md`.
   * **Associated Pipeline Docs:** Pattern: `doc_pl_[pipeline_name].md`.
 - **Within `Wiki/pipelines/`:**
-  * Standalone pipeline summaries must match the exact asset name: `[pipeline_name].md` (e.g., `pl_blob_to_lakehouse_inventory.md`).
+  * Standalone pipeline summaries must match the exact asset name: `[pipeline_name].md` (e.g., `<pl_blob_to_lakehouse_inventory.md>`).
 - **Within `Wiki/notebooks/`:**
-  * Standalone notebook guides must match the exact asset name: `[notebook_name].md` (e.g., `TransformCustomersSilver.md`).
+  * Standalone notebook guides must match the exact asset name: `[notebook_name].md` (e.g., `<TransformCustomersSilver.md>`).
 - **Within `Wiki/databases/`:**
-  * General catalog definitions must map directly to the target storage database: `[database_or_layer_name].md` (e.g., `slv_customers_master.md`).
+  * General catalog definitions must map directly to the target storage database: `[database_or_layer_name].md` (e.g., `<slv_customers_master.md>`).
 
 ## Examples (good and bad)
 **Good:** schema `sales_demo` with table `sales_demo.slv_customers_master`; notebook `TransformCustomersSilver`; app `app-lineage-viz`; query `qry_monthly_revenue_by_region`.

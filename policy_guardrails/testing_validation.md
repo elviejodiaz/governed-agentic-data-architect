@@ -27,10 +27,10 @@ tests under `tests/`, runnable as a job task or locally. Spark
 transformations are validated by assertion queries (rule 2), not unit
 tests.
 5. **Policy self-review.** Before delivery: check asset names
-(`asset_nomenclature.md`), code rules (`programming_python.md` /
-`programming_sql.md`), and platform limits (`target_edition.md`). Every
+(`policy_guardrails/asset_nomenclature.md`), code rules (`policy_guardrails/programming_python.md` /
+`policy_guardrails/programming_sql.md`), and platform limits (`platform_blueprints/target_edition.md`). Every
 violated rule is fixed, or explicitly flagged to the user.
-6. **Privacy scan.** Apply `privacy_cleanroom.md` rules 1–6 to every
+6. **Privacy scan.** Apply `policy_guardrails/privacy_cleanroom.md` rules 1–6 to every
 deliverable before publishing.
 7. **Definition of done.** An asset is done when: it runs clean end-to-end
 (rule 1), assertions pass (rule 2), audit rows exist where applicable

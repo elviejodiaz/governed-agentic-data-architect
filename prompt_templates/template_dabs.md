@@ -28,7 +28,7 @@ Generate a DAB for deployment scope: {{artifact_name}} per
 
 [CRITICAL COMPLIANCE OUTPUT RULES]
 1. One kebab-case bundle under `dabs/<name>/`; solution-isolated.
-2. Resources per `asset_nomenclature.md` (jobs UPPERCASE-KEBAB, dashboards
+2. Resources per `policy_guardrails/asset_nomenclature.md` (jobs UPPERCASE-KEBAB, dashboards
    `dash_`); resource keys lowercase `snake_case`.
 3. Schema/table/solution names via bundle variables with defaults — never
    hardcoded.

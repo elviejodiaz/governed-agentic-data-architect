@@ -5,7 +5,7 @@
 
 ## Purpose
 Defines how DDL is organized, deployed, evolved and audited on the target
-platform. Replaces `schema_ddl.md` (v1.0 carried the directory layout only).
+platform. Replaces `<schema_ddl.md>` (v1.0 carried the directory layout only).
 
 ## Scope (when to load)
 SQL DDL tasks (README index row "SQL DDL") and any DDL-engine design work.

@@ -39,7 +39,7 @@ Every task loads context in this order — never load the whole repo:
 * `config_engine/` — master context and routing rules (entry point).
 * `policy_guardrails/` — coding conventions, naming rules, testing, Git,
   privacy, DABs standards.
-* `platform_blueprints/` — `target_edition.md` (active platform) and
+* `platform_blueprints/` — `platform_blueprints/target_edition.md` (active platform) and
   `reference_azure/` (enterprise Azure stack, reference only).
 * `solution_patterns/` — reusable architectural patterns (DDL deployment,
   alerting contract, app lineage, documentation layouts).
@@ -49,7 +49,7 @@ Every task loads context in this order — never load the whole repo:
 * `CHANGELOG.md` — versioned history of every guideline file.
 * `.github/workflows/` — CI lint (internal links, required sections,
   forbidden terms).
-* `ci/` — `forbidden_terms.txt` used by the lint workflow.
+* `ci/` — `ci/forbidden_terms.txt` used by the lint workflow.
 
 ## Notes
 

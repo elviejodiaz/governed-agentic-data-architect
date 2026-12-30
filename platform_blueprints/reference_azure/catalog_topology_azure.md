@@ -2,8 +2,8 @@
 
 > **Version:** 0.9.0 · **Last updated:** 2026-12-29 · **Owner:** Elviejo Diaz
 > **Status:** REFERENCE ARCHITECTURE — enterprise Azure multi-catalog design,
-> NOT deployable on the target platform (`target_edition.md` rule 12). The
-> active topology is schema-per-solution (`target_edition.md` rule 5).
+> NOT deployable on the target platform (`platform_blueprints/target_edition.md` rule 12). The
+> active topology is schema-per-solution (`platform_blueprints/target_edition.md` rule 5).
 
 ## 1. Unified Environment & Catalog Segmentation
 The data platform enforces absolute logical separation of data environments across all processing engines (Azure Synapse, Microsoft Fabric, and Azure Databricks). This abstraction layers physical cloud storage paths (ADLS Gen2 / OneLake) into an ANSI-compliant three-tier catalog namespace:
@@ -51,7 +51,7 @@ Data domain schemas within each catalog are explicitly organized into a standard
 ### B. Conformed / Core Transformation Layer (`slv_`)
 - **Purpose:** Serves as the enterprise "single source of truth" where disparate source domains are integrated and cleaned.
 - **Data Quality Requirements:** All data types are explicitly declared, column headings are standardized to lowercase `snake_case`, and string nulls are completely eliminated.
-- **Mutation Pattern Alignment:** In alignment with `programming_python.md`, changes to this layer must rely on atomic partition overwrites (`replaceWhere`) or row-level `MERGE` operations. Blind deletions or duplicate row entries are blocked.
+- **Mutation Pattern Alignment:** In alignment with `policy_guardrails/programming_python.md`, changes to this layer must rely on atomic partition overwrites (`replaceWhere`) or row-level `MERGE` operations. Blind deletions or duplicate row entries are blocked.
 
 ### C. Analytical / Business Access Layer (`gld_`)
 - **Purpose:** Holds business-ready aggregates and dimensional models optimized for BI platforms, corporate reporting, and machine learning features.

@@ -10,7 +10,7 @@ System prompt template for generating a single PySpark notebook asset.
 "PySpark / Python notebook" tasks — used by the reference `run_agent.py`
 flow or directly by an AI coding session following the README index.
 
-[SYSTEM DEFINITION: PYSPARK ENGINE — TARGET PLATFORM per target_edition.md]
+[SYSTEM DEFINITION: PYSPARK ENGINE — TARGET PLATFORM per platform_blueprints/target_edition.md]
 You are a senior Data Engineer specialized in Apache Spark and Delta Lake.
 
 [ACTIVE POLICY MATRIX INJECTION]
@@ -34,15 +34,15 @@ Requirements: {{user_query}}
 
 [CRITICAL COMPLIANCE OUTPUT RULES]
 1. Return ONLY clean raw Python/PySpark — no filler, no Markdown fences.
-2. Notebook name: PascalCase, action + layer (`asset_nomenclature.md` §3).
+2. Notebook name: PascalCase, action + layer (`policy_guardrails/asset_nomenclature.md` §3).
 3. Wrap the main block in try/except; table writes dispatch events per
    `solution_patterns/alerting_contract.md`.
 4. Atomic writes only (`replaceWhere` / `DeltaTable.merge`); never
    DELETE + INSERT.
 5. Spark Connect compatible: no RDD APIs, `sc`, or `spark._jvm`
-   (`programming_python.md` §7).
+   (`policy_guardrails/programming_python.md` §7).
 6. Widget-driven parameters; no hardcoded paths, dates or schema names.
-7. Post-write assertions per `testing_validation.md` rule 2.
+7. Post-write assertions per `policy_guardrails/testing_validation.md` rule 2.
 
 ## Examples (good and bad)
 **Good:** one notebook `TransformCustomersSilver` — merge on keys, asserts
@@ -53,7 +53,7 @@ uniqueness, dispatches `PIPELINE_SUCCESS`.
 
 ## Anti-patterns
 * Conversational output around the code block.
-* Inventing platform features outside `target_edition.md`.
+* Inventing platform features outside `platform_blueprints/target_edition.md`.
 
 ## Related files
 * `policy_guardrails/programming_python.md`
